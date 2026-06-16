@@ -1,5 +1,5 @@
-const dns = require('node:dns');
-dns.setServers(['1.1.1.1', '1.0.0.1']); 
+const dns = require("node:dns");
+dns.setServers(["1.1.1.1", "1.0.0.1"]);
 
 const express = require("express");
 const dontenv = require("dotenv");
@@ -8,8 +8,6 @@ const { MongoClient, ServerApiVersion, ObjectId } = require("mongodb");
 dontenv.config();
 
 const uri = process.env.MONGODB_URI;
-
-
 const app = express();
 const PORT = process.env.PORT;
 
@@ -20,7 +18,6 @@ app.use(
   }),
 );
 
-app.use(cors())
 app.use(express.json());
 
 const client = new MongoClient(uri, {
@@ -35,8 +32,32 @@ async function run() {
   try {
     await client.connect();
     const db = client.db("tech-bazaar");
+    const subscriptionCollection = db.collection("subscriptions");
+    const userCollection = db.collection("user");
 
- 
+    app.post("/subscription", async (req, res) => {
+      const { priceId, sessionId, userId } = req.body;
+
+      const isExist = await subscriptionCollection.findOne({ sessionId });
+      if (isExist) {
+        return res.json({ message: "Already exist!" });
+      }
+
+      const result = await subscriptionCollection.insertOne({
+        sessionId,
+        priceId,
+        userId,
+        createdAt: new Date(),
+      });
+
+      // update user role
+      await userCollection.updateOne(
+        { _id: new ObjectId(userId) },
+        { $set: { plan: "pro" } },
+      );
+
+      res.send(result);
+    });
 
     await client.db("admin").command({ ping: 1 });
     console.log(
