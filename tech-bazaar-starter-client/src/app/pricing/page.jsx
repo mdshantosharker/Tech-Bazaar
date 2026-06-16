@@ -116,13 +116,15 @@ export default function SellerPricingPage() {
               </ul>
 
               {plan.name === "Enterprise Seller" ? (
-                <Button
-                  className={`mt-8 w-full  font-medium`}
-                >Contact Sales</Button>
+                <Button className={`mt-8 w-full  font-medium`}>
+                  Contact Sales
+                </Button>
               ) : (
-                <Button
-                  className={`mt-8 w-full  font-medium`}
-                >Become Seller</Button>
+                <form action={"/api/checkout_sessions"} method="POST">
+                  <Button type="submit" className={`mt-8 w-full  font-medium`}>
+                    Become Seller
+                  </Button>
+                </form>
               )}
             </div>
           ))}
