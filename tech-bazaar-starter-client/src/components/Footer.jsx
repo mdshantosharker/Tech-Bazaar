@@ -1,15 +1,18 @@
+"use client";
+
 import Link from "next/link";
 import Image from "next/image";
-import {
-  Mail,
-  Phone,
-  MapPin,
-} from "lucide-react";
+import { Mail, Phone, MapPin } from "lucide-react";
 import { FaFacebook } from "react-icons/fa";
 import { BsInstagram, BsTwitter } from "react-icons/bs";
 import { LiaLinkedin } from "react-icons/lia";
+import { usePathname } from "next/navigation";
 
 export default function Footer() {
+  const pathname = usePathname();
+  if (pathname.includes("dashboard")) {
+    return null;
+  }
   return (
     <footer className="mt-16 border-t bg-background">
       <div className="container mx-auto px-4">
@@ -27,8 +30,8 @@ export default function Footer() {
             </Link>
 
             <p className="mt-4 text-sm text-muted-foreground">
-              Discover quality products at great prices. Fast delivery,
-              secure payments, and exceptional customer service.
+              Discover quality products at great prices. Fast delivery, secure
+              payments, and exceptional customer service.
             </p>
 
             <div className="mt-5 flex items-center gap-3">
@@ -145,9 +148,7 @@ export default function Footer() {
         </div>
 
         <div className="flex flex-col items-center justify-between gap-3 border-t py-6 text-center text-sm text-muted-foreground md:flex-row">
-          <p>
-            © {new Date().getFullYear()} Your Store. All rights reserved.
-          </p>
+          <p>© {new Date().getFullYear()} Your Store. All rights reserved.</p>
 
           <div className="flex items-center gap-4">
             <Link href="/privacy-policy" className="hover:text-foreground">

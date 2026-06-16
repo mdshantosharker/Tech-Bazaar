@@ -4,6 +4,7 @@ import { authClient } from "@/lib/auth-client";
 import { Avatar, Button, Dropdown, Label } from "@heroui/react";
 import Image from "next/image";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import React, { useState } from "react";
 import { BiLogOut } from "react-icons/bi";
 import { CgProfile } from "react-icons/cg";
@@ -15,7 +16,10 @@ const Navbar = () => {
   const { data: session } = authClient.useSession();
   const user = session?.user;
 
-  console.log(user);
+  const pathname = usePathname();
+  if (pathname.includes("dashboard")) {
+    return null;
+  }
 
   const handleSignOut = async () => {
     await authClient.signOut();
@@ -62,7 +66,7 @@ const Navbar = () => {
                 )}
               </svg>
             </button>
-            <Link href={'/'}>
+            <Link href={"/"}>
               <div className="flex items-center gap-3">
                 <Image
                   height={40}
@@ -89,7 +93,7 @@ const Navbar = () => {
               <Link href="/pricing">Pricing</Link>
             </li>
           </ul>
-         {!user && (
+          {!user && (
             <div className="hidden items-center gap-4 md:flex">
               <Link href="/signin">Login</Link>
               <Link href="/signup">
@@ -132,13 +136,14 @@ const Navbar = () => {
                     onAction={(key) => console.log(`Selected: ${key}`)}
                   >
                     <Dropdown.Item id="new-file" textValue="New file">
-                      {/* <Link
-                        className="flex items-center gap-2"
+                      <Link
                         href={`/dashboard/${user?.role}`}
-                      > */}
-                        <MdDashboard />
-                        <Label>Dashboard</Label>
-                      {/* </Link> */}
+                       
+                        className="flex items-center gap-2"
+                      >
+                      <MdDashboard />
+                      <Label>Dashboard</Label>
+                      </Link>
                     </Dropdown.Item>
 
                     <Dropdown.Item id="copy-link" textValue="Copy link">
@@ -170,7 +175,7 @@ const Navbar = () => {
                 </Link>
               </li>
               <li>
-                <Link href="#" className="block py-2 font-medium text-accent">
+                <Link   href='/dashboard/seller' className="block py-2 font-medium text-accent">
                   Dashboard
                 </Link>
               </li>
